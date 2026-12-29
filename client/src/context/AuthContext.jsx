@@ -9,6 +9,9 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     api.get('/auth/me').then(({ data }) => setUser(data.data)).catch(() => setUser(null)).finally(() => setLoading(false));
+    const handleSessionExpired = () => setUser(null);
+    window.addEventListener('taskflow:session-expired', handleSessionExpired);
+    return () => window.removeEventListener('taskflow:session-expired', handleSessionExpired);
   }, []);
 
   async function signIn(credentials) {

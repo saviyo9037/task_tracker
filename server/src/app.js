@@ -22,7 +22,24 @@ app.use((request, response, next) => {
 });
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
-app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 100 }));
+function requestLimit(limit, windowMs) {
+  return rateLimit({
+    windowMs,
+    limit,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, error: {
+      code: 'RATE_LIMITED',
+      message: 'Too many requests. Please wait before trying again.',
+    } },
+  });
+}
+
+app.use('/api/tasks', requestLimit(100, 60_000));
+app.use('/api/auth/me', requestLimit(60, 60_000));
+app.use('/api/auth/login', requestLimit(15, 15 * 60_000));
+app.use('/api/auth/register', requestLimit(10, 15 * 60_000));
+app.use('/api/auth/logout', requestLimit(30, 60_000));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);

@@ -13,7 +13,7 @@ Status values: TODO, IN_PROGRESS, BLOCKED, IN_REVIEW, COMPLETED. Only planning t
 | T07 P7 | Auth forms/session flow / Frontend | H | T04,T06 | 45m | auth features | accessible validation and redirects | IN_REVIEW |
 | T08 P8 | Dashboard/forms/dialogs / Frontend+Designer | H | T05,T06 | 90m | task features | CRUD, filters, states, mobile | IN_REVIEW |
 | T09 P9 | Query client/API integration / Frontend+Backend | H | T07,T08 | 30m | API/query modules | invalidation and 401 handling | TODO |
-| T10 P10 | Critical automated/manual tests / QA | H | T04,T05,T07,T08 | 60m | tests, collection | critical matrix scenarios pass | TODO |
+| T10 P10 | Critical automated/manual tests / QA | H | T04,T05,T07,T08 | 60m | tests, collection | critical matrix scenarios pass | IN_PROGRESS |
 | T11 P11 | Security/accessibility review / Reviewer+QA | H | T09,T10 | 30m | review notes | no critical findings | TODO |
 | T12 P12 | Final docs, setup, commits, submission / Manager | H | T11 | 30m | README/docs | reproducible checklist | TODO |
 
