@@ -353,12 +353,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgb(79 70 229 / 35%);
   }
   .app-shell .task-panel .task-toolbar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    padding: 10px;
+    gap: 6px;
+    padding: 8px 10px;
   }
   .app-shell .task-toolbar .search-box,
   .app-shell .task-toolbar select[aria-label="Sort tasks"] { grid-column: 1 / -1; }
-  .app-shell .task-toolbar select { min-width: 0; min-height: 44px; padding-inline: 9px; font-size: 14px; }
+  .app-shell .task-toolbar .search-box input,
+  .app-shell .task-toolbar select { min-width: 0; min-height: 44px; padding-inline: 10px; font-size: 16px; }
+  .app-shell .task-toolbar .search-box input { padding-left: 38px; }
   .app-shell .pagination { gap: 8px; padding: 10px; }
   .app-shell .pagination > span { flex: 1 0 100%; text-align: center; }
   .modal-backdrop {
@@ -381,7 +383,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgb(79 70 229 / 35%);
   .app-shell .task-panel .task-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .app-shell .task-toolbar .search-box,
   .app-shell .task-toolbar select[aria-label="Sort tasks"] { grid-column: 1 / -1; }
-  .app-shell .task-toolbar select { min-height: 44px; font-size: 16px; }
 }
 
 @media (min-width: 768px) and (max-width: 1080px) {

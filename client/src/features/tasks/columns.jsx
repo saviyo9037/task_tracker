@@ -1,6 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { updateTask } from './taskApi.js';
 import { CalendarDays, ChevronDown, LoaderCircle, Pencil, Trash2 } from 'lucide-react';
+
+function compactDueDate(value) {
+  const [year, month, day] = value.split('-').map(Number);
+  return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+    .format(new Date(Date.UTC(year, month - 1, day)));
+}
+
 function TaskStatus({ task }) {
   const cache = useQueryClient();
   const mutation = useMutation({
@@ -43,7 +50,11 @@ export const columns = [
   { accessorKey: 'priority', header: 'Priority', cell: ({ getValue }) =>
     <span className="priority" data-level={getValue()}>{getValue()}</span> },
   { accessorKey: 'dueDate', header: 'Due date', cell: ({ getValue }) =>
-    <time dateTime={getValue()}><CalendarDays size={15} />{getValue()}</time> },
+    <time dateTime={getValue()} aria-label={'Due ' + getValue()}>
+      <CalendarDays size={15} />
+      <span className="desktop-date">{getValue()}</span>
+      <span className="compact-date">{compactDueDate(getValue())}</span>
+    </time> },
   { id: 'actions', header: 'Actions', cell: ({ row, table }) => (
     <div className="row-actions">
       <button aria-label={'Edit ' + row.original.title} onClick={() => table.options.meta.edit(row.original)}><Pencil size={16} /><span className="mobile-action-label">Edit</span></button>
