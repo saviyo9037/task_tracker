@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 
 const FILTER_MENU_NAME = 'task-filter-controls';
@@ -29,8 +30,32 @@ export default function FilterControl({
   variant = 'dropdown',
   className = '',
 }) {
+  const dropdownRef = useRef(null);
   const selected = options.find((option) => option.value === value);
   const selectOption = (nextValue) => onChange(nextValue);
+
+  useEffect(() => {
+    if (variant !== 'dropdown') return undefined;
+
+    const closeWhenOutside = (event) => {
+      if (
+        dropdownRef.current?.open &&
+        !dropdownRef.current.contains(event.target)
+      ) {
+        dropdownRef.current.removeAttribute('open');
+      }
+    };
+    const closeWhenScrolling = () => {
+      dropdownRef.current?.removeAttribute('open');
+    };
+
+    document.addEventListener('pointerdown', closeWhenOutside);
+    document.addEventListener('scroll', closeWhenScrolling, true);
+    return () => {
+      document.removeEventListener('pointerdown', closeWhenOutside);
+      document.removeEventListener('scroll', closeWhenScrolling, true);
+    };
+  }, [variant]);
 
   if (variant === 'chips') {
     return (
@@ -55,7 +80,11 @@ export default function FilterControl({
   }
 
   return (
-    <details className={`filter-dropdown ${className}`} name={FILTER_MENU_NAME}>
+    <details
+      ref={dropdownRef}
+      className={`filter-dropdown ${className}`}
+      name={FILTER_MENU_NAME}
+    >
       <summary aria-label={`${label}: ${selected?.label || options[0].label}`}>
         <span>{selected?.label || options[0].label}</span>
         <ChevronDown size={16} aria-hidden="true" />

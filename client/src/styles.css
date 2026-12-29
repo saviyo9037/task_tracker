@@ -1341,6 +1341,11 @@ a:focus-visible {
     color: #f4f4f5;
     font-size: 14px;
   }
+  .app-shell .task-toolbar .mobile-sort .filter-dropdown-menu {
+    right: 0;
+    left: auto;
+    width: min(240px, calc(100vw - 32px));
+  }
   .app-shell .pagination {
     gap: 8px;
     padding: 10px;
