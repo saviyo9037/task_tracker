@@ -46,8 +46,8 @@ export const columns = [
     <time dateTime={getValue()}><CalendarDays size={15} />{getValue()}</time> },
   { id: 'actions', header: 'Actions', cell: ({ row, table }) => (
     <div className="row-actions">
-      <button aria-label={'Edit ' + row.original.title} onClick={() => table.options.meta.edit(row.original)}><Pencil size={16} /></button>
-      <button aria-label={'Delete ' + row.original.title} onClick={() => table.options.meta.remove(row.original._id)}><Trash2 size={16} /></button>
+      <button aria-label={'Edit ' + row.original.title} onClick={() => table.options.meta.edit(row.original)}><Pencil size={16} /><span className="mobile-action-label">Edit</span></button>
+      <button aria-label={'Delete ' + row.original.title} onClick={() => table.options.meta.remove(row.original._id)}><Trash2 size={16} /><span className="mobile-action-label">Delete</span></button>
     </div>
   ) },
 ];

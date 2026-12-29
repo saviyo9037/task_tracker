@@ -267,3 +267,99 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgb(79 70 229 / 35%);
   .app-shell .content { overflow-y: auto; }
   .task-panel { flex: none; height: 100%; min-height: 410px; }
 }
+
+/* Responsive layout refinements: keep controls reachable and prevent clipped
+   content on narrow phones, landscape phones, tablets, and desktop widths. */
+.app-shell, .app-shell .content, .task-panel { min-width: 0; }
+.app-shell { overflow-x: clip; }
+.task-toolbar > *, .summary-grid > *, .page-heading > * { min-width: 0; }
+
+@media (max-width: 767px) {
+  .app-shell { min-height: 100svh; height: 100dvh; }
+  .auth-shell {
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .app-shell .topbar {
+    height: 60px;
+    min-height: 60px;
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
+  .app-shell .content {
+    width: calc(100% - 28px);
+    padding-block: 16px max(16px, env(safe-area-inset-bottom));
+  }
+  .app-shell .page-heading {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .app-shell .page-heading .today { max-width: 100%; font-size: 11px; }
+  .app-shell .page-heading h1 { font-size: clamp(22px, 6vw, 28px); }
+  .app-shell .page-heading .button { flex: none; min-height: 44px; width: auto; padding-inline: 12px; }
+  .app-shell .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .app-shell .summary-grid .summary-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    min-height: 66px;
+    padding: 10px 12px;
+    gap: 4px 8px;
+    font-size: 12px;
+  }
+  .app-shell .summary-grid .metric-icon { display: none; }
+  .app-shell .summary-grid .summary-card strong { grid-column: 1 / -1; font-size: 20px; }
+  .app-shell .completion { gap: 8px; margin-bottom: 12px; font-size: 12px; }
+  .app-shell .task-panel { flex: 1; min-height: 240px; }
+  .app-shell .task-panel .task-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+  }
+  .app-shell .task-toolbar .search-box,
+  .app-shell .task-toolbar select[aria-label="Sort tasks"] { grid-column: 1 / -1; }
+  .app-shell .task-toolbar select { min-width: 0; min-height: 44px; padding-inline: 9px; font-size: 14px; }
+  .app-shell .pagination { gap: 8px; padding: 10px; }
+  .app-shell .pagination > span { flex: 1 0 100%; text-align: center; }
+  .modal-backdrop {
+    align-items: safe center;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    overflow-y: auto;
+  }
+  .modal { width: min(100%, 520px); max-height: calc(100dvh - 24px); padding: 18px; gap: 12px; }
+  .modal-actions { position: sticky; bottom: -18px; padding: 12px 0 0; background: inherit; }
+  .sidebar.mobile { max-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+}
+
+@media (max-width: 380px) {
+  .app-shell .content { width: calc(100% - 24px); }
+  .app-shell .page-heading { gap: 6px; }
+  .app-shell .page-heading .button { gap: 5px; padding-inline: 9px; font-size: 13px; }
+  .app-shell .page-heading .today { gap: 4px; font-size: 10px; }
+  .app-shell .summary-grid .summary-card { padding-inline: 9px; }
+  .app-shell .task-panel .task-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .app-shell .task-toolbar .search-box,
+  .app-shell .task-toolbar select[aria-label="Sort tasks"] { grid-column: auto; }
+}
+
+@media (min-width: 768px) and (max-width: 1080px) {
+  .app-shell .content { width: calc(100% - 48px); }
+  .app-shell .summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .app-shell .summary-grid .summary-card { padding: 14px; gap: 4px 9px; }
+  .app-shell .task-panel .task-toolbar { grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(110px, 1fr)); }
+}
+
+@media (max-height: 620px) {
+  .app-shell { height: auto; min-height: 100svh; }
+  .app-shell .content { overflow: visible; }
+  .app-shell .task-panel { flex: none; height: auto; min-height: 360px; }
+}

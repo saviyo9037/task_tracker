@@ -17,7 +17,9 @@
 body:has(.task-preview[open]) { overflow: hidden; }
 dialog.task-preview {
   width: min(580px, 100% - 28px);
-  max-height: 90dvh;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0;
   color: var(--ink);
   background: #f5fbf8;
@@ -64,3 +66,10 @@ dialog.task-preview {
 }
 .task-preview h2 { font-size: 15px; margin-bottom: 8px; }
 .task-link:hover { color: #4338ca; text-decoration: underline; }
+
+@media (max-width: 540px) {
+  dialog.task-preview { width: calc(100% - 20px); border-radius: 16px; }
+  .preview-body header { padding-inline: 14px; }
+  .task-preview dl { gap: 12px; padding: 12px; }
+  .task-preview dl > div { min-width: 90px; }
+}
