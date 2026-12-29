@@ -4,19 +4,19 @@
 
 The implemented dashboard uses the user-approved charcoal, white, and lime direction. Surfaces are opaque so task text stays readable; the detail modal may use restrained background blur. Keep one accent and avoid glass effects on dense table content.
 
-| Token | Value | Use |
-|---|---|---|
-| Background | `#090909` | App canvas |
-| Surface | `#111111` | Task panel |
-| Raised surface | `#191919` | Auth and modal cards |
-| Surface hover | `#232323` | Inputs and interactive card surfaces |
-| Primary text | `#FAFAFA` | Headings and core content |
-| Secondary text | `#B8B8B8` | Supporting text, dates and hints |
-| Border | `#303030` | Dividers and outlines |
-| Primary accent | `#B8F400` | Primary action, active nav, completion |
-| Danger | `#DC2626` | Destructive action and errors |
-| In Progress badge | `#652398` | Status, with visible text label |
-| Completed badge | `#293710` | Status, with visible text label |
+| Token             | Value     | Use                                    |
+| ----------------- | --------- | -------------------------------------- |
+| Background        | `#090909` | App canvas                             |
+| Surface           | `#111111` | Task panel                             |
+| Raised surface    | `#191919` | Auth and modal cards                   |
+| Surface hover     | `#232323` | Inputs and interactive card surfaces   |
+| Primary text      | `#FAFAFA` | Headings and core content              |
+| Secondary text    | `#B8B8B8` | Supporting text, dates and hints       |
+| Border            | `#303030` | Dividers and outlines                  |
+| Primary accent    | `#B8F400` | Primary action, active nav, completion |
+| Danger            | `#DC2626` | Destructive action and errors          |
+| In Progress badge | `#652398` | Status, with visible text label        |
+| Completed badge   | `#293710` | Status, with visible text label        |
 
 The design source is `client/src/night.css`; earlier light-theme values in the planning brief are superseded by the later user-selected dark lime design.
 
@@ -27,13 +27,14 @@ Use Inter when available, then Segoe UI and system sans-serif. Body 14–16px, s
 ## Component rules
 
 - **Buttons:** Primary lime with dark text; secondary charcoal with light border; danger dark red. Minimum 40px height; disabled state lowers contrast while retaining legible text.
-- **Inputs/selects:** Dark raised surface, 1px border, 12px desktop radius or pill toolbar controls, clear labels, inline error below. Minimum 44px touch target.
+- **Reusable UI:** `FormField` owns label/error markup; `DialogShell` owns shared form/confirmation dialog framing and focus behavior; `FilterControl` receives option data and supports dropdown/chip variants; `TaskMetadata` shares status, priority and due-date display across list/details.
+- **Inputs/selects:** Dark raised surface, 1px border, 12px desktop radius or pill toolbar controls, clear labels, inline error below. Filter menus use in-page custom dropdowns with lime selected states; avoid native option popups for status/priority. Minimum 44px touch target.
 - **Cards/panels:** Opaque charcoal, 1px border, 16–24px radius, restrained shadow; summary card is a filter button with `aria-pressed` state.
 - **Task table:** Compact dark header, clear row dividers, title and description hierarchy, hover state, row action buttons. At the mobile breakpoint, rows wrap as task cards and actions remain full-width reachable.
 - **Dialogs:** Dark raised surface, centered with dim backdrop; small screens use available viewport width and scroll internally. Trap and restore focus; Escape closes only when no save/delete is running.
 - **Badges/priorities:** Include visible words; pair hue with label and distinct shape/background. Never communicate state by color alone.
 - **Icons/tooltips:** Lucide icons, 16–20px. Icon-only buttons need an accessible name; tooltips supplement rather than replace labels.
-- **Toasts/errors:** Inline form/API errors are the current feedback pattern; keep errors near the affected control and announce them. Sonner is available but unused; add only if consistent notifications are needed.
+- **Toasts/errors:** Inline form/API errors are the current feedback pattern; keep errors near the affected control and announce them. A toast library is outside the MVP dependency set.
 - **Loading/empty:** Skeleton geometry should match cards/table rows. Empty view explains whether there are no tasks or no filter matches and offers an action where useful.
 
 ## Interaction and responsive states

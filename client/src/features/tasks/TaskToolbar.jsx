@@ -1,45 +1,42 @@
 import { Search, SlidersHorizontal } from 'lucide-react';
+import FilterControl from '../../components/filters/FilterControl.jsx';
 import { Input } from '../../components/ui/index.js';
 
-function StatusSelect({ value, onChange }) {
-  return (
-    <select aria-label="Filter status" value={value} onChange={onChange}>
-      <option value="">All statuses</option>
-      <option>Pending</option>
-      <option>In Progress</option>
-      <option>Completed</option>
-    </select>
-  );
-}
+const filters = [
+  {
+    key: 'status',
+    label: 'Status',
+    options: [
+      { value: '', label: 'All statuses' },
+      { value: 'Pending', label: 'Pending' },
+      { value: 'In Progress', label: 'In Progress' },
+      { value: 'Completed', label: 'Completed' },
+    ],
+  },
+  {
+    key: 'priority',
+    label: 'Priority',
+    options: [
+      { value: '', label: 'All priorities' },
+      { value: 'Low', label: 'Low' },
+      { value: 'Medium', label: 'Medium' },
+      { value: 'High', label: 'High' },
+    ],
+  },
+  {
+    key: 'sort',
+    label: 'Sort',
+    options: [
+      { value: 'dueDateAsc', label: 'Due date ↑' },
+      { value: 'dueDateDesc', label: 'Due date ↓' },
+      { value: 'createdDesc', label: 'Recently created' },
+    ],
+  },
+];
 
-function PrioritySelect({ value, onChange }) {
-  return (
-    <select aria-label="Filter priority" value={value} onChange={onChange}>
-      <option value="">All priorities</option>
-      <option>Low</option>
-      <option>Medium</option>
-      <option>High</option>
-    </select>
-  );
-}
-
-function SortSelect({ value, onChange }) {
-  return (
-    <select aria-label="Sort tasks" value={value} onChange={onChange}>
-      <option value="dueDateAsc">Due date ↑</option>
-      <option value="dueDateDesc">Due date ↓</option>
-      <option value="createdDesc">Recently created</option>
-    </select>
-  );
-}
-
-export default function TaskToolbar({ filters, updateFilter }) {
-  const statusChange = (event) => updateFilter('status', event.target.value);
-  const priorityChange = (event) =>
-    updateFilter('priority', event.target.value);
-  const sortChange = (event) => updateFilter('sort', event.target.value);
+export default function TaskToolbar({ filters: values, updateFilter }) {
   const activeFilters =
-    Number(Boolean(filters.status)) + Number(Boolean(filters.priority));
+    Number(Boolean(values.status)) + Number(Boolean(values.priority));
 
   return (
     <div className="task-toolbar">
@@ -49,18 +46,23 @@ export default function TaskToolbar({ filters, updateFilter }) {
           aria-label="Search tasks"
           maxLength={100}
           placeholder="Search tasks"
-          value={filters.search}
+          value={values.search}
           onChange={(event) => updateFilter('search', event.target.value)}
         />
       </label>
 
       <div className="desktop-filters">
-        <StatusSelect value={filters.status} onChange={statusChange} />
-        <PrioritySelect value={filters.priority} onChange={priorityChange} />
-        <SortSelect value={filters.sort} onChange={sortChange} />
+        {filters.map(({ key, ...filter }) => (
+          <FilterControl
+            key={key}
+            {...filter}
+            value={values[key]}
+            onChange={(value) => updateFilter(key, value)}
+          />
+        ))}
       </div>
 
-      <details className="mobile-filters">
+      <details className="mobile-filters" name="task-filter-controls">
         <summary>
           <SlidersHorizontal size={16} aria-hidden="true" />
           <span>Filters</span>
@@ -69,22 +71,24 @@ export default function TaskToolbar({ filters, updateFilter }) {
           )}
         </summary>
         <div className="mobile-filter-menu">
-          <label>
-            <span>Status</span>
-            <StatusSelect value={filters.status} onChange={statusChange} />
-          </label>
-          <label>
-            <span>Priority</span>
-            <PrioritySelect
-              value={filters.priority}
-              onChange={priorityChange}
+          {filters.slice(0, 2).map(({ key, ...filter }) => (
+            <FilterControl
+              key={key}
+              {...filter}
+              value={values[key]}
+              onChange={(value) => updateFilter(key, value)}
+              variant="chips"
             />
-          </label>
+          ))}
         </div>
       </details>
 
       <div className="mobile-sort">
-        <SortSelect value={filters.sort} onChange={sortChange} />
+        <FilterControl
+          {...filters[2]}
+          value={values.sort}
+          onChange={(value) => updateFilter('sort', value)}
+        />
       </div>
     </div>
   );

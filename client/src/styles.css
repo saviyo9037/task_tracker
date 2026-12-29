@@ -340,6 +340,74 @@ h2 {
   font-size: 14px;
   cursor: pointer;
 }
+.filter-dropdown {
+  position: relative;
+  min-width: 0;
+}
+.filter-dropdown > summary {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #343434;
+  border-radius: 10px;
+  background: #1b1b1b;
+  color: #f4f4f5;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+}
+.filter-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+.filter-dropdown > summary:focus-visible,
+.mobile-filters > summary:focus-visible,
+.filter-option:focus-visible {
+  outline: 2px solid #b8f400;
+  outline-offset: 2px;
+}
+.filter-dropdown[open] > summary svg {
+  transform: rotate(180deg);
+}
+.filter-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 8;
+  display: grid;
+  width: max(100%, 190px);
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid #343434;
+  border-radius: 12px;
+  background: #171717;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 38%);
+}
+.filter-option {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #e6e6e7;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.filter-option:hover {
+  background: #242424;
+}
+.filter-option[aria-pressed='true'] {
+  border-color: #424b20;
+  background: #252b16;
+  color: #c7f64a;
+}
 .task-row time {
   display: flex;
   align-items: center;
@@ -1194,8 +1262,7 @@ a:focus-visible {
   .app-shell .task-toolbar .mobile-filters > summary::-webkit-details-marker {
     display: none;
   }
-  .app-shell .task-toolbar .mobile-filters > summary:focus-visible,
-  .app-shell .task-toolbar .mobile-sort select:focus-visible {
+  .app-shell .task-toolbar .mobile-filters > summary:focus-visible {
     outline: 2px solid #a3e635;
     outline-offset: 2px;
   }
@@ -1216,7 +1283,7 @@ a:focus-visible {
     left: 0;
     z-index: 6;
     display: grid;
-    width: min(280px, calc(100vw - 32px));
+    width: min(320px, calc(100vw - 32px));
     gap: 10px;
     padding: 12px;
     border: 1px solid #343434;
@@ -1224,27 +1291,48 @@ a:focus-visible {
     background: #171717;
     box-shadow: 0 12px 28px rgb(0 0 0 / 35%);
   }
-  .app-shell .task-toolbar .mobile-filter-menu label {
+  .app-shell .task-toolbar .mobile-filter-section {
     display: grid;
-    gap: 5px;
-    color: #c4c4c7;
-    font-size: 12px;
-    font-weight: 600;
+    gap: 7px;
   }
-  .app-shell .task-toolbar .mobile-filter-menu select {
-    width: 100%;
+  .app-shell .task-toolbar .mobile-filter-section + .mobile-filter-section {
+    padding-top: 10px;
+    border-top: 1px solid #303030;
+  }
+  .app-shell .task-toolbar .mobile-filter-section h3 {
+    margin: 0;
+    color: #a9a9ad;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .app-shell .task-toolbar .mobile-filter-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .app-shell .task-toolbar .mobile-filter-options .filter-option {
+    min-width: 0;
     min-height: 42px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: #222;
-    color: #f4f4f5;
-    font-size: 14px;
+    padding: 8px;
+    border-color: #303030;
+    background: #202020;
+    font-size: 13px;
+  }
+  .app-shell
+    .task-toolbar
+    .mobile-filter-options
+    .filter-option[aria-pressed='true'] {
+    border-color: #617c20;
+    background: #283516;
+    color: #c7f64a;
   }
   .app-shell .task-toolbar .mobile-sort {
     display: block;
     min-width: 0;
   }
-  .app-shell .task-toolbar .mobile-sort select {
+  .app-shell .task-toolbar .mobile-sort .filter-dropdown > summary {
     width: 100%;
     min-height: 44px;
     padding: 8px 10px;
