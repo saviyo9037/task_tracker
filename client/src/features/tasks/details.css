@@ -1,0 +1,66 @@
+.task-details { width: min(760px, 100% - 32px); margin: auto; padding: 32px 0; }
+.task-details > a, .task-details footer, .task-details footer button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.task-details > a { width: fit-content; font-weight: 600; }
+.task-details .panel { margin-top: 16px; padding: clamp(16px, 4vw, 36px); display: grid; gap: 24px; }
+.task-details h1, .task-details p, .task-details dd { margin: 0; }
+.task-details dl { display: flex; gap: 24px; flex-wrap: wrap; margin: 0; padding-block: 20px; border-block: 1px solid #e2e8f0; }
+.task-details dt { font-size: 13px; color: #475569; margin-bottom: 10px; }
+.task-details p { white-space: pre-wrap; line-height: 1.65; color: #334155; }
+.task-details footer { justify-content: space-between; flex-wrap: wrap; }
+.task-details footer .secondary { color: #b91c1c; }
+.task-link { color: inherit; background: transparent; border: none; padding: 0; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+body:has(.task-preview[open]) { overflow: hidden; }
+dialog.task-preview {
+  width: min(580px, 100% - 28px);
+  max-height: 90dvh;
+  padding: 0;
+  color: var(--ink);
+  background: #f5fbf8;
+  border: 1px solid #ffffffda;
+  border-radius: 22px;
+  box-shadow: 0 24px 80px #052e2840, inset 0 1px 0 white;
+}
+.task-preview::backdrop { background: #062d285c; }
+@media (prefers-reduced-transparency: no-preference) {
+  dialog.task-preview {
+    background: linear-gradient(140deg, #ffffffeb, #e2fff2cf 65%, #fffaf0dd);
+    backdrop-filter: blur(24px) saturate(145%);
+  }
+  .task-preview::backdrop { backdrop-filter: blur(5px); }
+}
+.preview-body header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #ffffff45;
+  border-bottom: 1px solid #ffffffbf;
+  color: #11584c;
+}
+.preview-body .close-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff90;
+  color: var(--pine);
+}
+.preview-body .close-button:hover { background: white; }
+.task-preview .preview-body .panel { background: transparent; border: none; margin: 0; box-shadow: none; }
+.task-preview h1 { font-size: clamp(22px, 4vw, 28px); }
+.task-preview dl {
+  padding: 16px;
+  gap: 18px;
+  justify-content: space-between;
+  background: #ffffff87;
+  border: 1px solid #ffffffdc;
+  border-radius: 14px;
+}
+.task-preview h2 { font-size: 15px; margin-bottom: 8px; }
+.task-link:hover { color: #4338ca; text-decoration: underline; }

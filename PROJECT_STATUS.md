@@ -9,6 +9,7 @@
 - **Technical decisions:** MERN, JavaScript, Vite, Tailwind, HTTP-only JWT cookie, Zod + Mongoose, TanStack Query, server pagination
 - **Open questions:** Exact public repository URL; whether frontend/backend share an origin in deployment
 - **Known risks:** One-day schedule; cookie/CORS configuration; responsive polish competing with critical test coverage
+- **Validation evidence:** T10 includes shared authentication and task schemas, form errors, and API regression checks in server/test/validation.test.js. Browser validation and live database checks remain open.
 - **Next recommended task:** T10 TC14 — verify the updated mobile dashboard, status buttons, completion bar and forms at 375px. User confirmed network recovery (TC13).
 - **Last updated:** 2026-12-29
 

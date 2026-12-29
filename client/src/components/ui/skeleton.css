@@ -1,0 +1,29 @@
+.skeleton {
+  display: block;
+  height: 14px;
+  width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(105deg, #e2e8f0 30%, #f1f5f9 50%, #e2e8f0 70%);
+  background-size: 250% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.session-preview { display: grid; gap: 20px; }
+.session-preview .skeleton { height: 44px; }
+.session-preview .mark { width: 44px; }
+.session-preview .heading { width: 65%; height: 30px; }
+.pending-label { display: inline-flex; align-items: center; gap: 8px; }
+.pending-label .skeleton { width: 14px; height: 14px; border-radius: 50%; }
+.summary-card .skeleton { width: 42px; height: 28px; }
+.nav-item .skeleton { width: 24px; }
+.completion .skeleton { flex: 1; }
+.completion .skeleton:first-child { flex: 0 1 150px; }
+.completion .skeleton:last-child { flex: 0 1 36px; }
+.task-table .skeleton { width: 78px; max-width: 100%; }
+.task-table .placeholder-title { width: 68%; height: 17px; margin-bottom: 8px; }
+.task-table .placeholder-description { width: 90%; height: 12px; }
+.task-table .placeholder-actions { margin-left: auto; height: 40px; }
+@media (max-width: 800px) {
+  .task-table .placeholder-actions { width: 100%; }
+}

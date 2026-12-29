@@ -1,0 +1,40 @@
+import { useEffect, useRef, useState } from 'react';
+import { TaskPreview } from './TaskDetails.jsx';
+import { Skeleton } from '../../components/ui/Skeleton.jsx';
+import { DataTable } from 'taskflow-table';
+import { columns } from './columns.jsx';
+import './table.css';
+
+export function TaskTable({ tasks, edit, remove, query }) {
+  const list = useRef(null);
+  const [selected, preview] = useState(null);
+  const { hasNextPage, isFetching, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = query;
+
+  useEffect(() => {
+    if (!hasNextPage || isFetching || isFetchNextPageError) return;
+    const viewport = list.current.querySelector('[data-slot="table-container"]');
+    const lastRow = viewport.querySelector('tbody tr:last-child');
+    if (!lastRow) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) fetchNextPage({ cancelRefetch: false });
+    }, { root: viewport, rootMargin: '0px 0px 80px 0px' });
+    observer.observe(lastRow);
+    return () => observer.disconnect();
+  }, [hasNextPage, isFetching, isFetchNextPageError, fetchNextPage, tasks.length]);
+
+  return (
+    <div ref={list} className="task-table" role="region" aria-label="Task list" tabIndex={0}>
+      <DataTable label="My tasks" data={tasks} columns={columns} meta={{ edit, remove, preview }} />
+      {selected && <TaskPreview task={selected} close={() => preview(null)}
+        edit={() => { preview(null); edit(selected); }}
+        remove={() => { preview(null); remove(selected._id); }} />}
+      {isFetchingNextPage && <div className="more-tasks" role="status" aria-label="Loading more tasks">
+        <Skeleton /><Skeleton /><Skeleton />
+      </div>}
+      {isFetchNextPageError && <div className="more-tasks" role="alert">
+        Could not load more tasks.
+        <button className="text-button" onClick={() => fetchNextPage()}>Retry</button>
+      </div>}
+    </div>
+  );
+}

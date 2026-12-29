@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
-export const TASK_STATUSES = ['Pending', 'In Progress', 'Completed'];
-export const TASK_PRIORITIES = ['Low', 'Medium', 'High'];
+import { TASK_STATUSES, TASK_PRIORITIES } from '../../../shared/validation.js';
+export { TASK_STATUSES, TASK_PRIORITIES };
 
 const taskSchema = new mongoose.Schema(
   {

@@ -55,4 +55,20 @@ app.use((request, response) => {
   });
 });
 
+app.use((error, request, response, next) => {
+  if (response.headersSent) return next(error);
+  if (error.code === 11000 && error.keyPattern?.email) {
+    return response.status(409).json({ success: false, error: {
+      code: 'EMAIL_IN_USE', message: 'Email is already registered',
+    } });
+  }
+  const errors = {
+    'entity.parse.failed': [400, 'INVALID_JSON', 'Invalid JSON body'],
+    'entity.too.large': [413, 'BODY_TOO_LARGE', 'Request exceeds 100 KB'],
+    'charset.unsupported': [415, 'UNSUPPORTED_CHARSET', 'Unsupported text encoding'],
+  };
+  const [status, code, message] = errors[error.type] || [500, 'INTERNAL_ERROR', 'Unable to complete request'];
+  return response.status(status).json({ success: false, error: { code, message } });
+});
+
 export default app;
