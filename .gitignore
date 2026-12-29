@@ -8,3 +8,9 @@ coverage/
 *.log
 .DS_Store
 .vscode/
+
+# Local agent workflow
+/AGENTS.md
+/agents/
+/.agents/
+/skills-lock.json
