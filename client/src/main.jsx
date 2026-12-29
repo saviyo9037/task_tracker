@@ -1,3 +1,4 @@
+import { Layers, CircleDashed, Clock3, CircleCheck, Plus, Search, CalendarDays, ListChecks } from 'lucide-react';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes, Link } from 'react-router-dom';
@@ -72,10 +73,37 @@ function Dashboard() {
   const counts = summaryQuery.data?.data?.counts || {};
   const updateFilter = (key, value) => setFilters((current) => ({ ...current, [key]: value, page: 1 }));
   const submitTask = (event) => { event.preventDefault(); const data = Object.fromEntries(new FormData(event.currentTarget)); saveMutation.mutate(form.id ? { id: form.id, task: data } : data); };
+  const total = summaryQuery.data?.data?.total;
+  const progress = total ? Math.round(100 * counts.Completed / total) : 0;
+  const metrics = [
+    ['All tasks', '', Layers, total],
+    ['Pending', 'Pending', CircleDashed, counts.Pending],
+    ['In progress', 'In Progress', Clock3, counts['In Progress']],
+    ['Completed', 'Completed', CircleCheck, counts.Completed],
+  ];
   return (
     <main className="app-shell">
-      <header className="topbar"><Link className="brand" to="/dashboard"><span className="brand-mark small">TF</span>TaskFlow</Link><div className="user-actions"><span className="user-name">{user?.name}</span><button className="button secondary" onClick={async () => { await signOut(); navigate('/login', { replace: true }); }}>Log out</button></div></header>
-      <section className="content"><div className="page-heading"><div><p className="eyebrow">OVERVIEW</p><h1>My tasks</h1><p className="muted">Stay focused on what matters next.</p></div><button className="button primary" onClick={() => setForm({ ...defaultTask })}>+ Add task</button></div>
+      <header className="topbar"><Link className="brand" to="/dashboard"><span className="brand-mark small"><ListChecks size={21} /></span>TaskFlow</Link><div className="user-actions"><span className="user-name">{user?.name}</span><button className="button secondary" onClick={async () => { await signOut(); navigate('/login', { replace: true }); }}>Log out</button></div></header>
+      <section className="content">
+        <div className="page-heading">
+          <h1>My tasks</h1>
+          <button className="button primary" onClick={() => setForm({ ...defaultTask })}><Plus size={18} />Add task</button>
+        </div>
+        <div className="summary-grid">
+          {metrics.map(([label, status, Icon, value]) => (
+            <button className="summary-card" key={label} aria-pressed={filters.status === status}
+              onClick={() => updateFilter('status', status)}>
+              <span className="metric-icon"><Icon size={20} /></span>
+              <span>{label}</span>
+              <strong>{value ?? '—'}</strong>
+            </button>
+          ))}
+        </div>
+        {total > 0 && <div className="completion">
+          <span>{counts.Completed} of {total} tasks completed</span>
+          <progress aria-label="Overall task completion" value={counts.Completed} max={total} />
+          <strong>{progress}%</strong>
+        </div>}
         <div className="summary-grid">{[['Total tasks', summaryQuery.data?.data?.total ?? '—'], ['Pending', counts.Pending ?? '—'], ['In progress', counts['In Progress'] ?? '—'], ['Completed', counts.Completed ?? '—']].map(([label, value]) => <article className="summary-card" key={label}><p>{label}</p><strong>{value}</strong></article>)}</div>
         <section className="panel task-panel"><div className="task-toolbar"><input aria-label="Search tasks" placeholder="Search by title" value={filters.search} onChange={(event) => updateFilter('search', event.target.value)} /><select aria-label="Filter status" value={filters.status} onChange={(event) => updateFilter('status', event.target.value)}><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select><select aria-label="Filter priority" value={filters.priority} onChange={(event) => updateFilter('priority', event.target.value)}><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option></select><select aria-label="Sort tasks" value={filters.sort} onChange={(event) => updateFilter('sort', event.target.value)}><option value="dueDateAsc">Due date ↑</option><option value="dueDateDesc">Due date ↓</option><option value="createdDesc">Recently created</option></select></div>{tasksQuery.isLoading ? <p className="state-text">Loading tasks…</p> : tasksQuery.isError ? <p className="server-error">Could not load tasks. <button className="text-button" onClick={() => tasksQuery.refetch()}>Retry</button></p> : tasks.length === 0 ? <div className="empty-panel"><h2>No tasks found</h2><p className="muted">Create a task or adjust your filters.</p><button className="button primary" onClick={() => setForm({ ...defaultTask })}>Create task</button></div> : <div className="task-list">{tasks.map((task) => <article className="task-row" key={task._id}><div><h2>{task.title}</h2><p className="muted">{task.description || 'No description'}</p></div><span className="badge">{task.status}</span><span className="priority">{task.priority}</span><time>{task.dueDate}</time><div className="row-actions"><button className="text-button" onClick={() => setForm({ ...task, id: task._id })}>Edit</button><button className="text-button danger-text" onClick={() => setDeleteId(task._id)}>Delete</button></div></article>)}</div>}{tasksQuery.data?.meta?.totalPages > 1 && <div className="pagination"><button className="button secondary" disabled={filters.page <= 1} onClick={() => setFilters((value) => ({ ...value, page: value.page - 1 }))}>Previous</button><span>Page {filters.page} of {tasksQuery.data.meta.totalPages}</span><button className="button secondary" disabled={filters.page >= tasksQuery.data.meta.totalPages} onClick={() => setFilters((value) => ({ ...value, page: value.page + 1 }))}>Next</button></div>}</section>
       </section>

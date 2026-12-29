@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "firecrawl-dashboard-reporting": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "145d48fef50fc03f29931f2eec7b7cca0e64769a69dba77034409c515bf98822",
+      "skillPath": "skills/firecrawl-dashboard-reporting/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
