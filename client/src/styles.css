@@ -346,9 +346,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgb(79 70 229 / 35%);
   .app-shell .page-heading .button { gap: 5px; padding-inline: 9px; font-size: 13px; }
   .app-shell .page-heading .today { gap: 4px; font-size: 10px; }
   .app-shell .summary-grid .summary-card { padding-inline: 9px; }
-  .app-shell .task-panel .task-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .app-shell .task-panel .task-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .app-shell .task-toolbar .search-box,
-  .app-shell .task-toolbar select[aria-label="Sort tasks"] { grid-column: auto; }
+  .app-shell .task-toolbar select[aria-label="Sort tasks"] { grid-column: 1 / -1; }
+  .app-shell .task-toolbar select { min-height: 44px; font-size: 16px; }
 }
 
 @media (min-width: 768px) and (max-width: 1080px) {

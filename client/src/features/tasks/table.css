@@ -53,14 +53,15 @@
   .task-table tbody { display: grid; gap: 10px; }
   .task-table table tbody tr {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(90px, .9fr) auto minmax(100px, 1.1fr);
     align-items: start;
-    gap: 12px 14px;
-    padding: 14px;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    background: #ffffffd9;
-    box-shadow: 0 4px 14px #123c3208;
+    gap: 10px;
+    padding: 14px 4px;
+    border: 0;
+    border-bottom: 1px solid #303030;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
   .task-table table tbody tr td {
     display: block;
@@ -73,25 +74,17 @@
   .task-table table tbody td:first-child { grid-column: 1 / -1; }
   .task-table table tbody td:nth-child(2) { grid-column: 1; }
   .task-table table tbody td:nth-child(3) { grid-column: 2; }
-  .task-table table tbody td:nth-child(4),
+  .task-table table tbody td:nth-child(4) { grid-column: 3; }
   .task-table table tbody td:last-child { grid-column: 1 / -1; }
   .task-table tbody td:not(:first-child)::before {
-    display: block;
-    margin-bottom: 5px;
-    color: #64748b;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .07em;
-    text-transform: uppercase;
+    content: none;
   }
-  .task-table tbody td:nth-child(2)::before { content: 'Status'; }
-  .task-table tbody td:nth-child(3)::before { content: 'Priority'; }
-  .task-table tbody td:nth-child(4)::before { content: 'Due date'; }
   .task-table .task-link { max-width: 100%; font-size: 16px; }
   .task-table .task-status, .task-table .status-picker { width: 100%; }
-  .task-table .status-picker .badge { min-height: 38px; }
-  .task-table .priority { display: inline-flex; align-items: center; min-height: 30px; }
-  .task-table time { font-size: 13px; }
+  .task-table .status-picker .badge { min-height: 36px; padding-inline: 9px; font-size: 12px; }
+  .task-table .priority { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 0; font-size: 12px; }
+  .task-table time { min-height: 36px; gap: 5px; font-size: 12px; }
+  .task-table time svg { flex: none; }
   .task-table .row-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .task-table .row-actions button {
     display: flex;
@@ -101,11 +94,19 @@
     width: 100%;
     min-height: 44px;
     border-radius: 9px;
-    background: #e8f6ef;
-    color: #087363;
+    background: #282828;
+    color: #f3f3f3;
   }
-  .task-table .row-actions button:last-child { color: #b91c1c; background: #fef2f2; }
-  .task-table .mobile-action-label { display: inline; font-size: 13px; font-weight: 600; }
+  .task-table .row-actions button:last-child { color: #f3f3f3; background: #282828; }
+  .task-table .mobile-action-label { display: none; }
+}
+
+@media (max-width: 380px) {
+  .task-table [data-slot=table-container] { padding-inline: 8px; }
+  .task-table table tbody tr { grid-template-columns: minmax(84px, .9fr) auto minmax(96px, 1.1fr); gap: 7px; }
+  .task-table .status-picker .badge { padding-inline: 7px; font-size: 11px; }
+  .task-table .priority { font-size: 11px; }
+  .task-table time { gap: 3px; font-size: 11px; }
 }
 .status-picker {
   position: relative;
