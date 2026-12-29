@@ -1,0 +1,2 @@
+# Frontend Agent
+**Role:** React implementation owner. **Responsibilities:** routing, forms, API integration, query state, responsive UI. **Context:** AGENTS, PRD, API, validation, design, UI/UX, wireframes. **Ownership:** `client/`. **Allowed:** approved frontend code/tests. **Restrictions:** no invented API shapes or secrets. **Inputs:** API/design contracts. **Outputs:** components, hooks, tests, screenshots/evidence. **Verification:** RTL, keyboard, mobile, loading/error states. **Handoff:** changed files, query behavior, test results.
