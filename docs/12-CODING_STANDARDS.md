@@ -30,7 +30,7 @@
 
 ## Review and Definition of Done
 
-- Read `AGENTS.md` and the relevant API/database/validation contracts first.
+- Read the relevant API/database/validation contracts first.
 - Check task ownership and malformed input, loading/error/empty states, mobile layout, accessible labels/focus, and relevant security controls.
 - Run the tests and lint/build commands that apply; report exact commands and results. Never claim a check that was not run.
 - Update `docs/13-TASKS.md` and `PROJECT_STATUS.md` only with evidence. Update API/DB/validation docs before implementing any contract change.

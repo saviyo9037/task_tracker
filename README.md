@@ -52,7 +52,6 @@ client/src/
 server/src/                  # Express config, routes, controllers, schemas, models
 shared/                      # Zod contracts shared by client and server
 docs/                        # requirements, design, operations, and testing
-agents/                      # logical agent role instructions
 ```
 
 Keep screens and task behavior with their feature. Shared components belong under `client/src/components/`; the client entry point remains a small provider/bootstrap file.
@@ -65,7 +64,7 @@ Use Node.js LTS and MongoDB Atlas or a local MongoDB instance. In PowerShell, co
 
 The user has confirmed live task create, update, and delete behavior, database persistence, and the mobile filter layout. Automated route tests use mocked Mongoose calls; they do not exercise a real MongoDB instance. There are no automated React component or browser end-to-end tests, so those live and mobile checks remain manual evidence.
 
-The client package manifest and `package-lock.json` are currently out of sync: the lockfile does not include the declared `clsx`, `tailwind-merge`, `@tanstack/react-table`, `tailwindcss`, and `@tailwindcss/vite` dependencies. A clean `npm ci` install has not been verified; synchronize the lockfile before relying on `npm ci` for a fresh checkout.
+The lockfile was regenerated with `npm install --package-lock-only --ignore-scripts`. In a temporary copy, `npm ci` succeeded and `npm test` (26 passed), `npm run lint`, and `npm run build` passed. The clean build included TanStack Table.
 
 ## Implementation decisions
 
