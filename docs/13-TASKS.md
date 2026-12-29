@@ -10,8 +10,8 @@ Status values: TODO, IN_PROGRESS, BLOCKED, IN_REVIEW, COMPLETED. Only planning t
 | T04 P4 | Auth routes, hashing, cookie middleware / Backend | H | T03 | 60m | auth modules | auth flow and critical negative tests | IN_REVIEW |
 | T05 P5 | Task CRUD/query/summary / Backend | H | T04 | 75m | task modules | ownership, filters, pagination, summary | IN_REVIEW |
 | T06 P6 | React shell/design tokens/routes / Frontend+Designer | H | T02 | 45m | client UI | responsive shell and route states | COMPLETED |
-| T07 P7 | Auth forms/session flow / Frontend | H | T04,T06 | 45m | auth features | accessible validation and redirects | TODO |
-| T08 P8 | Dashboard/forms/dialogs / Frontend+Designer | H | T05,T06 | 90m | task features | CRUD, filters, states, mobile | TODO |
+| T07 P7 | Auth forms/session flow / Frontend | H | T04,T06 | 45m | auth features | accessible validation and redirects | IN_REVIEW |
+| T08 P8 | Dashboard/forms/dialogs / Frontend+Designer | H | T05,T06 | 90m | task features | CRUD, filters, states, mobile | IN_REVIEW |
 | T09 P9 | Query client/API integration / Frontend+Backend | H | T07,T08 | 30m | API/query modules | invalidation and 401 handling | TODO |
 | T10 P10 | Critical automated/manual tests / QA | H | T04,T05,T07,T08 | 60m | tests, collection | critical matrix scenarios pass | TODO |
 | T11 P11 | Security/accessibility review / Reviewer+QA | H | T09,T10 | 30m | review notes | no critical findings | TODO |
