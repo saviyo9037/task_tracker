@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Search, SlidersHorizontal } from 'lucide-react';
 import FilterControl from '../../components/filters/FilterControl.jsx';
 import { Input } from '../../components/ui/index.js';
@@ -35,8 +36,30 @@ const filters = [
 ];
 
 export default function TaskToolbar({ filters: values, updateFilter }) {
+  const mobileFiltersRef = useRef(null);
   const activeFilters =
     Number(Boolean(values.status)) + Number(Boolean(values.priority));
+
+  useEffect(() => {
+    const closeWhenOutside = (event) => {
+      if (
+        mobileFiltersRef.current?.open &&
+        !mobileFiltersRef.current.contains(event.target)
+      ) {
+        mobileFiltersRef.current.removeAttribute('open');
+      }
+    };
+    const closeWhenScrolling = () => {
+      mobileFiltersRef.current?.removeAttribute('open');
+    };
+
+    document.addEventListener('pointerdown', closeWhenOutside);
+    document.addEventListener('scroll', closeWhenScrolling, true);
+    return () => {
+      document.removeEventListener('pointerdown', closeWhenOutside);
+      document.removeEventListener('scroll', closeWhenScrolling, true);
+    };
+  }, []);
 
   return (
     <div className="task-toolbar">
@@ -62,7 +85,11 @@ export default function TaskToolbar({ filters: values, updateFilter }) {
         ))}
       </div>
 
-      <details className="mobile-filters" name="task-filter-controls">
+      <details
+        ref={mobileFiltersRef}
+        className="mobile-filters"
+        name="task-filter-controls"
+      >
         <summary>
           <SlidersHorizontal size={16} aria-hidden="true" />
           <span>Filters</span>
