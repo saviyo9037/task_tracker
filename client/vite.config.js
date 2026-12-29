@@ -29,6 +29,12 @@ try {
 
 export default defineConfig({
   plugins,
+  // Vercel's system variable is build-time only. Expose only this boolean,
+  // never any deployment variable values, to the browser bundle.
+  define: { 'import.meta.env.VERCEL': JSON.stringify(process.env.VERCEL === '1') },
+  // Do not let Vite publish the legacy VITE_API_BASE_URL value in Vercel bundles.
+  // Non-Vercel builds retain the standard VITE_ prefix for local/API overrides.
+  envPrefix: process.env.VERCEL === '1' ? [] : 'VITE_',
   resolve: { alias: {
     '@': fileURLToPath(new URL('./src', import.meta.url)),
     'taskflow-table': taskTableModule(),

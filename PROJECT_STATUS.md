@@ -9,7 +9,7 @@
 - **Technical decisions:** MERN; JavaScript ES modules; Vite; React feature folders; server-owned task IDs; HTTP-only JWT cookie (`SameSite=Lax`, `Secure` in production); shared Zod schemas; TanStack Query; MongoDB owner/date index; server-side paginated API with dashboard infinite loading.
 - **Open questions:** Which MongoDB environment can be used for the final live integration check? Push the local changes from a checkout where `.git` is writable.
 - **Known risks:** Authentication and task controller tests stub Mongoose, so they do not prove persistence/indexes against MongoDB. Mobile layout and keyboard interactions have not been exercised in a real browser viewport. The official shadcn/TanStack table path may use the native semantic fallback until installed dependencies are present.
-- **Verification evidence:** `npm test` — 23 tests passed; `npm run lint` — client and server passed; `npm run build` — Vite production build passed with the native table/CSS fallback. `.env` is ignored and is not tracked by Git.
+- **Verification evidence:** `npm test` — 26 tests passed; `npm run lint` — client and server passed; Vercel build with a legacy `VITE_API_BASE_URL` confirmed `/api` is used and the legacy value is absent from the bundle; non-Vercel build confirmed an explicit API override is preserved. `.env` is ignored and is not tracked by Git.
 - **Next recommended task:** Run an authenticated-free health and database connection smoke test against the configured development MongoDB, then verify the dashboard at 375px and close the remaining review items.
 - **Last updated:** 2026-12-29
 

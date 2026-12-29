@@ -1,7 +1,11 @@
 import axios from 'axios';
+import { resolveApiBaseUrl } from './apiBaseUrl.js';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
+  baseURL: resolveApiBaseUrl({
+    isVercelBuild: import.meta.env.VERCEL,
+    configuredBaseUrl: import.meta.env.VITE_API_BASE_URL,
+  }),
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
 });

@@ -8,7 +8,7 @@
     "dev:client": "npm run dev --workspace client",
     "format": "prettier --write .",
     "lint": "npm run lint --workspace client && npm run lint --workspace server",
-    "test": "node --test server/test/*.test.js",
+    "test": "node --test server/test/*.test.js client/test/*.test.js",
     "build": "npm run build --workspace client"
   },
   "devDependencies": {
