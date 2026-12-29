@@ -5,11 +5,11 @@ import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import app from '../src/app.js';
 import User from '../src/models/User.js';
-import { registerSchema, loginSchema, taskSchema } from '../../shared/validation.js';
+import { registerSchema, registrationFormSchema, loginSchema, taskSchema } from '../../shared/validation.js';
 
 const email = 'demo@example.com';
 const password = randomBytes(16).toString('hex');
-const details = { name: 'Demo', email, password, confirmPassword: password };
+const details = { name: 'Demo', email, password };
 const task = { title: 'Test task', dueDate: '2028-02-29' };
 
 test('auth normalizes email and preserves password whitespace and byte limits', () => {
@@ -23,8 +23,11 @@ test('auth normalizes email and preserves password whitespace and byte limits', 
 });
 
 test('registration and login reject invalid fields before persistence', async () => {
+  assert.equal(registerSchema.safeParse(details).success, true);
+  assert.equal(registerSchema.safeParse({ ...details, confirmPassword: password }).success, false);
+  assert.equal(registrationFormSchema.safeParse({ ...details, confirmPassword: 'different-password' }).success, false);
   for (const change of [{ name: '  ' }, { name: 'a'.repeat(51) }, { email: 'bad' },
-    { email: 'a'.repeat(245) + '@example.com' }, { confirmPassword: '' }, { role: 'admin' }]) {
+    { email: 'a'.repeat(245) + '@example.com' }, { role: 'admin' }]) {
     assert.equal(registerSchema.safeParse({ ...details, ...change }).success, false);
     await request(app).post('/api/auth/register').send({ ...details, ...change }).expect(400);
   }

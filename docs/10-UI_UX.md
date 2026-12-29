@@ -1,13 +1,26 @@
 # 10 — UI/UX Specification
 
-## Auth pages
-Centered surface with brand, name/email/password fields, submit, link to alternate auth, and concise error region. Submit disables during request; field errors appear on blur/submit; mobile uses full-width padding and keyboard-friendly fields. Announce errors and never reveal whether an email exists on login.
+All screens use the charcoal/white/lime tokens in [09-DESIGN_SYSTEM.md](09-DESIGN_SYSTEM.md). The responsive sidebar collapses to a drawer; the table rows wrap into readable task cards on narrow screens.
 
-## Dashboard
-Header: logo, user menu/logout. Main: heading/add button, four summary cards (total, Pending, In Progress, Completed), search, status/priority filters, due-date sort, task list, pagination. Query changes reset page to 1. Loading uses skeletons; errors include retry; empty results distinguish no tasks from no matches. Mobile stacks controls/cards and turns rows into cards; actions remain reachable.
+| Screen/component | Purpose and layout | Interaction and validation | Loading/error behavior | Mobile/accessibility |
+|---|---|---|---|---|
+| Login | Centered dark card with brand, email, password, submit and register link | RHF/Zod validates email and password; submit disables while request is pending | Inline generic credential/network error; initial session skeleton while `/me` resolves | Full-width fields/buttons; labels/autocomplete; focus errors and submit by keyboard |
+| Registration | Same auth card with name, email, password, confirm password | Name/email/password rules; confirmation must match; never trim password | Field errors and generic server response; button shows pending state | Single column, scroll-safe; errors announced and tied to fields |
+| Dashboard | Fixed desktop sidebar, compact mobile top bar, page heading/add action, summary cards, toolbar, task panel | Sidebar/status cards set status filter; toolbar updates search/status/priority/sort; mutations refresh list and summary | Skeleton cards and task rows; separate summary/list retry; no tasks vs no matches | Drawer sidebar; controls wrap; table uses mobile card rows; headings and nav labels remain semantic |
+| Summary cards | Four status/total buttons above task panel with metric and count | Click filters task query; `aria-pressed` reports active filter | Count skeleton while aggregation runs; retry action when summary fails | Responsive two-column grid; button has name and active state |
+| Search/filter/sort toolbar | Search input and status, priority, due-date sort selects above list | Search max 100; enum options are fixed; changing any query resets accumulated list | Keep existing content during refresh where available; task error offers retry | Inputs wrap without horizontal page overflow; explicit accessible labels |
+| Task list and inline status | Task title/description, status, priority, due date and actions | Clicking title opens a detail preview modal; status select immediately sends a validated full task update; edit/delete buttons open dialogs | Initial skeleton matches rows; status shows pending state and inline failure; empty state distinguishes no match | Rows become stacked cards; actions have task-specific accessible names; all status controls keyboard reachable |
+| Infinite loading | API remains server-paginated; visible list appends the next page near its end | IntersectionObserver requests next page; filters create a new query; no duplicate page request while fetching | Skeleton rows while appending; inline Retry if next page fails | Retains native scroll; no small pagination buttons; status announcements for appended loading/error |
+| Add/edit task dialog | Dark modal with title, description, status, priority, due date, cancel/save | Zod messages appear next to fields; edit pre-fills; save disabled during mutation | Button progress label; server error stays in dialog and clears when user edits | Viewport-bounded and scrollable; focus enters dialog, Tab stays inside, Escape closes when idle, focus returns to trigger |
+| Task detail preview | Modal from a table row showing description, status, priority and due date with edit/delete actions | Close button, Escape or backdrop close; edit/delete hand off to the corresponding dialog | Task card data comes from list; details route has its own skeleton and retry/not-found states | Native dialog semantics; keyboard close; readable stacked metadata on narrow screens |
+| Delete confirmation | Alert dialog names the task and warns it cannot be undone | Cancel closes; Delete issues request; no double submission while pending | Deleting label and disabled controls; API failure remains visible and retryable | Focus starts on Cancel, stays in dialog, Escape closes only while idle |
+| Profile/logout | Sidebar profile shows current user's name/email and logout button | Logout clears server cookie and local user, then navigates to login | Keep error visible if logout request fails; do not falsely claim signed out | Profile text truncates safely; logout has text/icon and keyboard focus |
+| Empty/loading/error | Empty panel has create/adjust-filter action; loading uses skeletons; failure offers Retry | Retry repeats the failed query; form errors block submit until corrected | Summary and task errors are independent; next-page failure does not erase existing tasks | Live regions announce progress/errors; reduced motion respected |
+| Session expiration | Axios emits session-expired event on 401; auth context clears user and route guard returns to login | User signs in again; no automatic retry loop | Auth page is restored with a concise expired-session message where applicable | Avoid focus loss; destination heading receives normal route focus order |
 
-## Task dialogs
-Add/edit modal has title, description, status, priority, due date, cancel/save. Edit pre-fills and disables save while mutating. Delete dialog names task, destructive confirmation, cancel, focus trap. Invalid fields are linked by `aria-describedby`; success toast and query invalidation follow mutation.
+## Business and UI rules
 
-## Session and accessibility
-Profile menu exposes logout; logout clears local user and routes to login. A 401 clears session, shows “Session expired”, and routes without retry loops. Use semantic headings, labels, keyboard dialogs, focus restoration, live status, and mobile responsive behavior in every screen.
+- API owns task ordering and pagination. Dashboard uses infinite loading over the API's `page`/`limit`; do not request all rows or duplicate filtering in the browser.
+- All task writes include title, description, status, priority and `YYYY-MM-DD` due date; the API derives ownership.
+- Overdue tasks remain editable. Use labels and dates to convey urgency; do not auto-delete or hide them.
+- Modal validation happens in the browser for feedback and on the API for authority. Do not display stack traces or reveal account existence during login.

@@ -16,7 +16,7 @@ import './night.css';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { registerSchema, loginSchema } from '../../shared/validation.js';
+import { registrationFormSchema, loginSchema } from '../../shared/validation.js';
 import { useNavigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider, useMutation, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createTask, defaultTask, deleteTask, fetchSummary, fetchTasks, updateTask } from './features/tasks/taskApi.js';
@@ -26,12 +26,13 @@ const queryClient = new QueryClient();
 function AuthPage({ mode }) {
   const register = mode === 'register';
   const navigate = useNavigate();
-  const { signIn, signUp } = useAuth();
+  const { signIn, signUp, sessionExpired, clearSessionExpired } = useAuth();
   const [serverError, setServerError] = useState('');
-  const { register: field, handleSubmit, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(register ? registerSchema : loginSchema), shouldUnregister: true });
+  const { register: field, handleSubmit, formState: { errors, isSubmitting } } = useForm({ resolver: zodResolver(register ? registrationFormSchema : loginSchema), shouldUnregister: true });
 
   async function submit(values) {
     setServerError('');
+    clearSessionExpired();
     try {
       if (register) await signUp(values);
       else await signIn(values);
@@ -48,6 +49,7 @@ function AuthPage({ mode }) {
         <Link className="brand" to="/"><span className="brand-mark"><ListChecks /></span>TaskFlow</Link>
         <h1 id="auth-title">{register ? 'Create your account' : 'Welcome back'}</h1>
         <p className="muted">{register ? 'Start organizing your work today.' : 'Sign in to manage your tasks.'}</p>
+        {!register && sessionExpired && <p className="muted" role="status">Your session expired. Please sign in again.</p>}
         <form className="auth-form" onChange={() => setServerError('')} onSubmit={handleSubmit(submit)} noValidate>
           {register && <label>Name<input {...field('name')} autoComplete="name" />{errorFor('name')}</label>}
           <label>Email<input {...field('email')} type="email" autoComplete="email" />{errorFor('email')}</label>

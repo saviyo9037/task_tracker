@@ -21,5 +21,5 @@ export const taskQuerySchema = z.object({
 export const summaryQuerySchema = taskQuerySchema.pick({ status: true, priority: true }).strict();
 
 export function validObjectId(value) {
-  return mongoose.isValidObjectId(value);
+  return mongoose.isObjectIdOrHexString(value);
 }

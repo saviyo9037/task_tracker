@@ -9,7 +9,10 @@ const api = axios.create({
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) window.dispatchEvent(new CustomEvent('taskflow:session-expired'));
+    const publicAuthAttempt = /\/auth\/(login|register)(?:\?|$)/.test(error.config?.url || '');
+    if (error.response?.status === 401 && !publicAuthAttempt) {
+      window.dispatchEvent(new CustomEvent('taskflow:session-expired'));
+    }
     return Promise.reject(error);
   },
 );

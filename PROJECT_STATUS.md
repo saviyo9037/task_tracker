@@ -1,16 +1,16 @@
 # TaskFlow Project Status
 
-- **Current phase:** Phase 10 — Critical testing
-- **Overall progress:** Planning complete; T02 and T06 verified; T03–T05 implemented pending full integration tests; T07–T08 implemented pending browser verification
-- **Completed:** Documentation set, agent charter, API/database/validation contracts, backlog, audit; client/server foundation; dependency install; production builds; database configuration/models; auth routes; task CRUD/query/summary routes; responsive React shell/routes; authentication forms/session; task dashboard API integration and dialogs
-- **Active:** T03 database smoke test and T04–T08 integration/browser tests
-- **Pending:** T09 verification, T10 in progress (client build passed), T11–T12 pending
-- **Blockers:** A reachable MongoDB instance is required to verify the connection and indexes; configure `MONGODB_URI` locally
-- **Technical decisions:** MERN, JavaScript, Vite, Tailwind, HTTP-only JWT cookie, Zod + Mongoose, TanStack Query, server pagination
-- **Open questions:** Exact public repository URL; whether frontend/backend share an origin in deployment
-- **Known risks:** One-day schedule; cookie/CORS configuration; responsive polish competing with critical test coverage
-- **Validation evidence:** T10 includes shared authentication and task schemas, form errors, and API regression checks in server/test/validation.test.js. Browser validation and live database checks remain open.
-- **Next recommended task:** T10 TC14 — verify the updated mobile dashboard, status buttons, completion bar and forms at 375px. User confirmed network recovery (TC13).
+- **Current phase:** Phase 10 — Critical testing and final review
+- **Overall progress:** T01 and T02 are verified complete. The remaining implementation paths exist and are under review; live database and viewport checks are still outstanding.
+- **Completed tasks:** Documentation and original contract audit (T01); workspace configuration and examples (T02).
+- **Pending/review tasks:** T03–T12 remain `IN_REVIEW` in `docs/13-TASKS.md` until the acceptance evidence listed there is complete.
+- **Active tasks:** Client shell, API verification and final review; close the MongoDB integration, narrow-viewport and submission checks.
+- **Blockers:** No MongoDB listener is available on `127.0.0.1:27017`; live Atlas verification was not completed. The available Brave window was this ChatGPT conversation, so a browser viewport review has not been performed. The workspace exposes `.git` as read-only, so these local changes could not be staged or committed.
+- **Technical decisions:** MERN; JavaScript ES modules; Vite; React feature folders; server-owned task IDs; HTTP-only JWT cookie (`SameSite=Lax`, `Secure` in production); shared Zod schemas; TanStack Query; MongoDB owner/date index; server-side paginated API with dashboard infinite loading.
+- **Open questions:** Which MongoDB environment can be used for the final live integration check? Push the local changes from a checkout where `.git` is writable.
+- **Known risks:** Authentication and task controller tests stub Mongoose, so they do not prove persistence/indexes against MongoDB. Mobile layout and keyboard interactions have not been exercised in a real browser viewport. The official shadcn/TanStack table path may use the native semantic fallback until installed dependencies are present.
+- **Verification evidence:** `npm test` — 23 tests passed; `npm run lint` — client and server passed; `npm run build` — Vite production build passed with the native table/CSS fallback. `.env` is ignored and is not tracked by Git.
+- **Next recommended task:** Run an authenticated-free health and database connection smoke test against the configured development MongoDB, then verify the dashboard at 375px and close the remaining review items.
 - **Last updated:** 2026-12-29
 
-Implementation tasks are intentionally not marked completed until verified.
+Implementation status is based on checked source, executed test/build commands, and user-confirmed manual actions; open checks are not reported as complete.

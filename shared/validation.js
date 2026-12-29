@@ -12,6 +12,9 @@ export const loginSchema = z.object({
 
 export const registerSchema = loginSchema.extend({
   name: z.string().trim().min(2, 'Name must be 2–50 characters').max(50, 'Name must be 2–50 characters'),
+});
+
+export const registrationFormSchema = registerSchema.extend({
   confirmPassword: z.string(),
 }).refine(data => data.password === data.confirmPassword, {
   path: ['confirmPassword'], message: 'Passwords must match',

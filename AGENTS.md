@@ -10,7 +10,7 @@
 7. Logical role files describe responsibilities; they do not create autonomous agents.
 
 ## Delivery controls
-- Scope is the one-working-day MVP: authentication, owned task CRUD, search/filter/sort/pagination, status summary, responsive UI, critical tests, and submission docs.
+- Scope is the two-working-day MVP: authentication, owned task CRUD, search/filter/sort/pagination, status summary, responsive UI, critical tests, and submission docs.
 - Use the smallest solution that satisfies a requirement. Defer analytics, collaboration, notifications, and role administration.
 - Every handoff includes changed files, acceptance evidence, risks, and next dependency.
 

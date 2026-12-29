@@ -11,6 +11,13 @@ function notFound(response) {
   return response.status(404).json({ success: false, error: { code: 'TASK_NOT_FOUND', message: 'Task not found' } });
 }
 
+function invalidId(response) {
+  return response.status(400).json({
+    success: false,
+    error: { code: 'VALIDATION_ERROR', message: 'Invalid request', fields: { id: 'Invalid task ID' } },
+  });
+}
+
 function ownershipFilter(request, id) {
   return { _id: id, userId: request.user.id };
 }
@@ -48,7 +55,7 @@ export async function createTask(request, response, next) {
 
 export async function getTask(request, response, next) {
   try {
-    if (!validObjectId(request.params.id)) return notFound(response);
+    if (!validObjectId(request.params.id)) return invalidId(response);
     const task = await Task.findOne(ownershipFilter(request, request.params.id)).lean();
     return task ? response.json({ success: true, data: task }) : notFound(response);
   } catch (error) { return next(error); }
@@ -56,7 +63,7 @@ export async function getTask(request, response, next) {
 
 export async function updateTask(request, response, next) {
   try {
-    if (!validObjectId(request.params.id)) return notFound(response);
+    if (!validObjectId(request.params.id)) return invalidId(response);
     const parsed = taskSchema.safeParse(request.body);
     if (!parsed.success) return validationError(response, parsed.error);
     const task = await Task.findOneAndUpdate(ownershipFilter(request, request.params.id), parsed.data, { new: true, runValidators: true }).lean();
@@ -66,7 +73,7 @@ export async function updateTask(request, response, next) {
 
 export async function deleteTask(request, response, next) {
   try {
-    if (!validObjectId(request.params.id)) return notFound(response);
+    if (!validObjectId(request.params.id)) return invalidId(response);
     const result = await Task.deleteOne(ownershipFilter(request, request.params.id));
     return result.deletedCount ? response.status(204).send() : notFound(response);
   } catch (error) { return next(error); }

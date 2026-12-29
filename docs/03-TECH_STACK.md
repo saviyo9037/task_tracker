@@ -1,16 +1,51 @@
 # 03 — Technology Stack
 
-## Runtime
-Node.js LTS + Express: HTTP server and routing. MongoDB + Mongoose: document storage, schemas, indexes. `jsonwebtoken`: signed session token. `bcryptjs`: password hashing without native build friction. `cookie-parser`: signed/HTTP cookie parsing. `dotenv`: environment loading. `helmet`: headers. `express-rate-limit`: abuse control. `cors`: only when origins differ.
+## Runtime dependencies
 
-## Frontend
-React + Vite: UI and fast build. React Router DOM: route guards/navigation. Tailwind CSS: constrained utility styling. Axios: HTTP client with credentials/interceptors. React Hook Form: performant forms. Zod + `@hookform/resolvers`: shared-style form schemas and messages. TanStack React Query: server cache, mutations, invalidation. Context API: minimal auth/session UI state only. Lucide React: consistent icons. Sonner: non-blocking feedback. `date-fns`: optional date formatting only.
+| Dependency | Purpose | State |
+|---|---|---|
+| React, React DOM | UI components and browser rendering | Required |
+| Vite, `@vitejs/plugin-react` | Dev server, production build, JSX transform | Required |
+| Tailwind CSS, `@tailwindcss/vite` | Utility CSS and Vite integration | Declared; packages missing in current install; handwritten CSS still builds |
+| React Router DOM | Login/register/dashboard routes and redirects | Required |
+| Axios | JSON API calls, credentials, and 401 handling | Required |
+| React Hook Form | Form state and submission | Required |
+| Zod, `@hookform/resolvers` | Shared client/server validation and form errors | Required |
+| TanStack React Query | Session-independent server cache, query/mutation invalidation | Required |
+| TanStack React Table | Table row/cell rendering | Declared but missing locally; Vite selects native semantic table fallback |
+| `clsx`, `tailwind-merge` | Compose conditional and conflict-free utility classes | Declared but missing locally; used by the shared `cn` helper if installed |
+| Lucide React | Consistent action and navigation icons | Required |
+| Sonner | Optional toast notifications | Installed but currently unused; inline messages cover MVP feedback |
+| Express | HTTP API routing and middleware | Required |
+| Mongoose | MongoDB schemas, indexes, and owner-scoped queries | Required |
+| `jsonwebtoken` | Signed expiring session token | Required |
+| `bcryptjs` | Password hashing and comparison | Required |
+| `cookie-parser` | Parse the HTTP-only JWT cookie | Required |
+| `dotenv` | Load the root server `.env` | Required |
+| Helmet | Security response headers | Required |
+| `express-rate-limit` | Limit authentication and API request rates | Required |
+| Zod | Authoritative API request validation | Required; shared schema package, no second validator |
 
-## Quality/development
-Vitest: unit/component runner. Supertest: HTTP integration. React Testing Library: behavior-focused UI tests. MongoDB Memory Server: isolated database tests. ESLint + Prettier: consistency. Postman: manual API collection. Git/GitHub: versioning/submission.
+## Development and testing dependencies
+
+| Dependency/tool | Purpose | State |
+|---|---|---|
+| Node.js built-in test runner | Run automated server tests without a second runner | Selected; `npm test` |
+| Supertest | Exercise Express routes in-process | Installed; used by tests |
+| ESLint | JavaScript static checks | Installed; flat config at repository root |
+| Prettier | Format source and Markdown | Installed at root |
+| Vitest | Alternative test runner | Declared/installed in server workspace but unused; do not run a duplicate suite |
+| React Testing Library | Browser-like component behavior tests | Optional, not installed |
+| MongoDB Memory Server | Disposable Mongo integration tests | Optional, not installed |
+| Postman | Manual API inspection | Optional external tool |
+| Git/GitHub | History and repository submission | Required |
+
+Current Supertest cases stub Mongoose model calls. They verify request/controller contracts but do not replace a real MongoDB integration pass.
 
 ## Required vs optional
-Required: React, Vite, Tailwind, Router, Axios, RHF, Zod/resolvers, Query, Express, Mongoose, JWT, bcryptjs, cookie-parser, dotenv, Helmet, rate limit, and test essentials. Optional: CORS (same-origin can avoid it), date-fns (native ISO handling is enough), Sonner (inline alerts can replace it), Postman (manual tool, not runtime). Do not add Redux, a second schema validator, or a second HTTP client.
+`cors` is not installed because `server/src/app.js` implements a small exact-origin credentialed CORS policy. `date-fns` is omitted because dates stay `YYYY-MM-DD`. TanStack Table and shadcn component files are selected when dependencies/components exist; semantic native controls remain the fallback. Do not add Redux, a second schema validator, or a second HTTP client.
 
 ## Compatibility policy
-Use current mutually compatible stable releases at implementation time, pin exact versions in lockfiles, and verify Node LTS support before installation. For the one-day delivery, avoid optional packages unless a requirement cannot be met without them.
+Use current mutually compatible stable releases at implementation time, pin exact versions in lockfiles, and verify Node LTS support before installation. For the two-day delivery, avoid optional packages unless a requirement cannot be met without them.
+
+The committed lockfile pins the installed versions. The current environment successfully built the Vite client, ran ESLint 9.22.0 with the repository flat config, and ran the Node test suite on its installed Node runtime. Re-check the Node LTS version and perform a clean `npm ci` in CI before release.
