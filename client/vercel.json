@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/api/:path*","destination":"https://task-tracker-m7kx.onrender.com/api/:path*"},{"source":"/(.*)","destination":"/index.html"}]}
