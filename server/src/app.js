@@ -1,12 +1,19 @@
 import express from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import cookieParser from 'cookie-parser';
+import authRoutes from './routes/authRoutes.js';
+import taskRoutes from './routes/taskRoutes.js';
 
 const app = express();
 
 app.use(helmet());
 app.use(express.json({ limit: '100kb' }));
+app.use(cookieParser());
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 100 }));
+
+app.use('/api/auth', authRoutes);
+app.use('/api/tasks', taskRoutes);
 
 app.get('/api/health', (_request, response) => {
   response.json({ success: true, data: { service: 'taskflow-api', status: 'ok' } });

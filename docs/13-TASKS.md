@@ -7,9 +7,9 @@ Status values: TODO, IN_PROGRESS, BLOCKED, IN_REVIEW, COMPLETED. Only planning t
 | T01 P1 | Documentation/audit / Manager | H | — | 30m | docs, agents, README | all required docs and audit pass | COMPLETED |
 | T02 P2 | Initialize client/server configs / Manager+Architect | H | T01 | 30m | package manifests, env example | pinned compatible deps; no secrets | COMPLETED |
 | T03 P3 | Mongo connection/models/indexes / Backend | H | T02 | 30m | models/config | schema and index smoke test | IN_REVIEW |
-| T04 P4 | Auth routes, hashing, cookie middleware / Backend | H | T03 | 60m | auth modules | auth flow and critical negative tests | TODO |
-| T05 P5 | Task CRUD/query/summary / Backend | H | T04 | 75m | task modules | ownership, filters, pagination, summary | TODO |
-| T06 P6 | React shell/design tokens/routes / Frontend+Designer | H | T02 | 45m | client UI | responsive shell and route states | TODO |
+| T04 P4 | Auth routes, hashing, cookie middleware / Backend | H | T03 | 60m | auth modules | auth flow and critical negative tests | IN_REVIEW |
+| T05 P5 | Task CRUD/query/summary / Backend | H | T04 | 75m | task modules | ownership, filters, pagination, summary | IN_REVIEW |
+| T06 P6 | React shell/design tokens/routes / Frontend+Designer | H | T02 | 45m | client UI | responsive shell and route states | COMPLETED |
 | T07 P7 | Auth forms/session flow / Frontend | H | T04,T06 | 45m | auth features | accessible validation and redirects | TODO |
 | T08 P8 | Dashboard/forms/dialogs / Frontend+Designer | H | T05,T06 | 90m | task features | CRUD, filters, states, mobile | TODO |
 | T09 P9 | Query client/API integration / Frontend+Backend | H | T07,T08 | 30m | API/query modules | invalidation and 401 handling | TODO |
